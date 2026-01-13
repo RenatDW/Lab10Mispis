@@ -1,31 +1,49 @@
 
 
 @startuml
-title Последовательность: подготовка материалов, отчёт, расписание
+title Последовательность: назначение преподавателя и работа с курсом
 
-actor "Преподаватель" as Lecturer
+actor "Заведующий кафедрой" as HOD
+actor "Преподаватель" as User
+
+participant "HeadOfDepartment" as Head
 participant "Lecturer" as L
 participant "Course" as C
 participant "ReportService" as RS
 participant "ScheduleService" as SS
 
+HOD -> Head: assignLecturerToCourse(L, C)
+activate Head
+Head -> L: addCourse(C)
+activate L
+L --> Head: ok
+deactivate L
+Head --> HOD: подтверждение
+deactivate Head
+
+User -> L: prepareTeachingMaterials(C)
+activate L
 L -> C: addMaterial()
 activate C
-C --> L: материал_добавлен
+C --> L: ok
 deactivate C
 
-L -> RS: createReport(course)
+User -> L: generateCourseReport(C)
+L -> RS: createReport(C)
 activate RS
-RS --> L: отчёт_сформирован
+RS --> L: ok
 deactivate RS
 
-L -> SS: loadSchedule(lecturer)
+User -> L: viewSchedule()
+L -> SS: loadSchedule(L)
 activate SS
-SS --> L: расписание_загружено
+SS --> L: ok
 deactivate SS
+deactivate L
 
 note right of L
-	Последовательность соответствует методам:
+	Сценарий соответствует коду:
+	- HeadOfDepartment.assignLecturerToCourse()
 	- Lecturer.prepareTeachingMaterials()
 	- Lecturer.generateCourseReport()
 	- Lecturer.viewSchedule()

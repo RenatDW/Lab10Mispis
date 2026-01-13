@@ -1,8 +1,10 @@
 
 @startuml
-title Диаграмма классов Университета (соответствует коду)
+title Диаграмма классов «Университетская информационная система»
 
-class Employee {
+skinparam classAttributeIconSize 0
+
+abstract class Employee {
   - ssn: String
   - name: String
   - email: String
@@ -25,6 +27,8 @@ class AdministrativeStaff {
 
 class Lecturer {
   - courses: List<Course>
+  - scheduleService: ScheduleService
+  - reportService: ReportService
   + addCourse(c: Course): void
   + getCourses(): List<Course>
   + viewSchedule(): void
@@ -47,6 +51,23 @@ class Project {
   - name: String
   - startDate: LocalDate
   - endDate: LocalDate
+}
+
+class ScheduleService {
+  - lecturer: Lecturer
+  + loadSchedule(lecturer: Lecturer): void
+  + printScheduleSummary(): void
+}
+
+class ReportService {
+  - course: Course
+  + createReport(course: Course): void
+  + createDetailedReport(course: Course): void
+}
+
+class HeadOfDepartment {
+  + assignLecturerToCourse(lecturer: Lecturer, course: Course): void
+  + approveStudyPlan(): void
 }
 
 class Institute {
@@ -77,30 +98,16 @@ ResearchStaff <|-- Lecturer
 
 University "1" *-- "*" Faculty : содержит
 Faculty "1" *-- "*" Institute : содержит
-Institute "1" o-- "*" ResearchStaff : имеет_сотрудников
-ResearchStaff "*" --> "*" Project : участвует_в (часы)
+Institute "0..*" -- "1..*" ResearchStaff : прикреплён
+ResearchStaff "*" --> "*" Project : участвует (hours)
 Lecturer "*" --> "*" Course : преподаёт
 
-'Отношения и кардинальности
-note right
-  - Университет агрегирует факультеты (композиция).
-  - Факультет композитно содержит кафедры.
-  - Кафедра имеет множество научных сотрудников (агрегация).
-  - Преподаватель — частный случай научного сотрудника (наследование).
-end note
+Lecturer *-- ScheduleService
+Lecturer *-- ReportService
+HeadOfDepartment ..> Lecturer : назначает
+HeadOfDepartment ..> Course : назначает
 
-note left
-  Русские названия (соответствие):
-  Employee — Сотрудник
-  ResearchStaff — Научный сотрудник
-  AdministrativeStaff — Административный персонал
-  Lecturer — Преподаватель
-  Course — Курс
-  Project — Проект
-  Institute — Кафедра
-  Faculty — Факультет
-  University — Университет
-end note
+'' Примечания удалены по запросу пользователя
 
 @enduml
 

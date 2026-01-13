@@ -2,17 +2,24 @@
 @startuml
 title Жизненный цикл проекта
 
-[*] --> Запланирован
-Запланирован --> Активен : наступила_дата_начала
-Активен --> Завершён : наступила_дата_окончания
-Активен --> Запланирован : приостановлен
-Завершён --> [*]
+[*] --> Planned
 
-state "Запланирован" as Запланирован {
+Planned --> Active : наступила_дата_начала
+Active --> Completed : наступила_дата_окончания
+Active --> Planned : приостановлен
+Active --> Active : продлено
+Completed --> [*]
+
+state "Запланирован" as Planned {
+	entry : setStatus("planned")
 }
-state "Активен" as Активен {
+state "Активен" as Active {
+	entry : notifyResearchers()
+	do : trackHours()
+	exit : finalizeReports()
 }
-state "Завершён" as Завершён {
+state "Завершён" as Completed {
+	entry : setStatus("completed")
 }
 
 @enduml
