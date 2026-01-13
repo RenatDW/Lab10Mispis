@@ -1,26 +1,21 @@
 
 @startuml
-title Жизненный цикл проекта
+title Диаграмма состояний: жизненный цикл проекта (Project)
 
-[*] --> Planned
+[*] --> Запланирован
 
-Planned --> Active : наступила_дата_начала
-Active --> Completed : наступила_дата_окончания
-Active --> Planned : приостановлен
-Active --> Active : продлено
-Completed --> [*]
+Запланирован --> Активен : наступила дата начала
+Запланирован --> Отменён : отмена проекта
 
-state "Запланирован" as Planned {
-	entry : setStatus("planned")
-}
-state "Активен" as Active {
-	entry : notifyResearchers()
-	do : trackHours()
-	exit : finalizeReports()
-}
-state "Завершён" as Completed {
-	entry : setStatus("completed")
-}
+Активен --> Приостановлен : приостановить
+Приостановлен --> Активен : возобновить
+
+Активен --> Активен : продлить сроки
+Активен --> Завершён : наступила дата окончания
+
+Завершён --> Архивирован : отчёты сформированы
+Архивирован --> [*]
+
 
 @enduml
 
