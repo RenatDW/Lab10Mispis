@@ -1,0 +1,17 @@
+@startuml
+title Teaching Materials Workflow (Activity Diagram)
+
+start
+:Prepare teaching materials;
+if (Course exists?) then (yes)
+  :Add material to course;
+  :Generate course report;
+  :View schedule;
+else (no)
+  :Create or register course;
+  :Notify HeadOfDepartment to assign lecturer;
+endif
+:End of workflow;
+stop
+
+@enduml

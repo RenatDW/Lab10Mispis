@@ -1,0 +1,34 @@
+
+@startuml
+title Lecturer: prepare materials, generate report, view schedule
+
+actor Lecturer
+participant "Lecturer" as L
+participant "Course" as C
+participant "ReportService" as RS
+participant "ScheduleService" as SS
+
+L -> C: addMaterial()
+activate C
+C --> L: materialAdded
+deactivate C
+
+L -> RS: createReport(course)
+activate RS
+RS --> L: reportCreated
+deactivate RS
+
+L -> SS: loadSchedule(lecturer)
+activate SS
+SS --> L: scheduleLoaded
+deactivate SS
+
+note right of L
+	Sequence reflects:
+	- Lecturer.prepareTeachingMaterials()
+	- Lecturer.generateCourseReport()
+	- Lecturer.viewSchedule()
+end note
+
+@enduml
+

@@ -1,0 +1,17 @@
+@startuml
+title Project State Machine
+
+[*] --> Planned
+Planned --> Active : startDate reached
+Active --> Completed : endDate reached
+Active --> Planned : paused
+Completed --> [*]
+
+state Planned {
+}
+state Active {
+}
+state Completed {
+}
+
+@enduml

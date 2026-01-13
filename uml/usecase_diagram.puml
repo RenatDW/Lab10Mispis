@@ -1,0 +1,31 @@
+
+@startuml
+title University Use-Case Diagram
+
+actor Researcher
+actor Lecturer
+actor Dean
+
+rectangle UniversitySystem {
+	(Conduct Research)
+	(Join Project)
+	(Teach Course)
+	(Generate Report)
+	(Assign Lecturer)
+}
+
+Researcher --> (Conduct Research)
+Researcher --> (Join Project)
+Lecturer --> (Teach Course)
+Lecturer --> (Generate Report)
+Dean --> (Assign Lecturer)
+
+(Assign Lecturer) ..> (Teach Course) : <<includes>>
+
+note left of UniversitySystem
+	Actors and use-cases correspond to implemented
+	classes: `ResearchStaff`, `Lecturer`, `HeadOfDepartment`, services.
+end note
+
+@enduml
+

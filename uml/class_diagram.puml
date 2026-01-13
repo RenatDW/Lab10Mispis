@@ -1,0 +1,93 @@
+
+@startuml
+title Диаграмма классов Университета (соответствует коду)
+
+class Employee {
+  - ssn: String
+  - name: String
+  - email: String
+  + getSsn(): String
+  + getName(): String
+  + getEmail(): String
+}
+
+class ResearchStaff {
+  - researchArea: String
+  - institutes: List<Institute>
+  - projectHours: Map<Project,Integer>
+  + addInstitute(i: Institute): void
+  + addProject(p: Project, hours: int): void
+}
+
+class AdministrativeStaff {
+}
+
+class Lecturer {
+  - courses: List<Course>
+  + addCourse(c: Course): void
+  + getCourses(): List<Course>
+  + viewSchedule(): void
+  + prepareTeachingMaterials(c: Course): void
+}
+
+class Course {
+  - id: int
+  - name: String
+  - weeklyDuration: int
+  + getId(): int
+  + getName(): String
+  + getWeeklyDuration(): int
+  + addMaterial(): void
+}
+
+class Project {
+  - name: String
+  - startDate: LocalDate
+  - endDate: LocalDate
+}
+
+class Institute {
+  - name: String
+  - address: String
+  - researchers: List<ResearchStaff>
+  + addResearcher(r: ResearchStaff): void
+}
+
+class Faculty {
+  - name: String
+  - dean: Employee
+  + addInstitute(i: Institute): void
+}
+
+class University {
+  - faculties: List<Faculty>
+  + addFaculty(f: Faculty): void
+  + getNumberOfEmployees(): int
+}
+
+
+Employee <|-- ResearchStaff
+Employee <|-- AdministrativeStaff
+ResearchStaff <|-- Lecturer
+
+University "1" *-- "*" Faculty : содержит
+Faculty "1" *-- "*" Institute : содержит
+Institute "1" o-- "*" ResearchStaff : имеет_сотрудников
+ResearchStaff "*" --> "*" Project : участвует_в (часы)
+Lecturer "*" --> "*" Course : преподаёт
+
+note left
+  Русские названия (соответствие):
+  Employee — Сотрудник
+  ResearchStaff — Научный сотрудник
+  AdministrativeStaff — Административный персонал
+  Lecturer — Преподаватель
+  Course — Курс
+  Project — Проект
+  Institute — Кафедра
+  Faculty — Факультет
+  University — Университет
+end note
+
+@enduml
+
