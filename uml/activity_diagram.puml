@@ -1,17 +1,18 @@
+
 @startuml
-title Teaching Materials Workflow (Activity Diagram)
+title Рабочий процесс: подготовка учебных материалов (Activity Diagram)
 
 start
-:Prepare teaching materials;
-if (Course exists?) then (yes)
-  :Add material to course;
-  :Generate course report;
-  :View schedule;
-else (no)
-  :Create or register course;
-  :Notify HeadOfDepartment to assign lecturer;
+:Подготовить учебные материалы;
+if (Курс существует?) then (да)
+  :Добавить материал в курс;
+  :Сформировать отчёт по курсу;
+  :Просмотреть расписание;
+else (нет)
+  :Создать или зарегистрировать курс;
+  :Уведомить заведующего кафедрой для назначения преподавателя;
 endif
-:End of workflow;
+:Завершение процесса;
 stop
 
 @enduml

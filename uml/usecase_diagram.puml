@@ -1,30 +1,31 @@
 
+
 @startuml
-title University Use-Case Diagram
+title Диаграмма прецедентов (Use-Case)
 
-actor Researcher
-actor Lecturer
-actor Dean
+actor "Исследователь" as Researcher
+actor "Преподаватель" as Lecturer
+actor "Декан" as Dean
 
-rectangle UniversitySystem {
-	(Conduct Research)
-	(Join Project)
-	(Teach Course)
-	(Generate Report)
-	(Assign Lecturer)
+rectangle "Система Университета" as UniversitySystem {
+	(Вести исследования)
+	(Присоединиться к проекту)
+	(Преподавать курс)
+	(Сформировать отчёт)
+	(Назначить преподавателя)
 }
 
-Researcher --> (Conduct Research)
-Researcher --> (Join Project)
-Lecturer --> (Teach Course)
-Lecturer --> (Generate Report)
-Dean --> (Assign Lecturer)
+Researcher --> (Вести исследования)
+Researcher --> (Присоединиться к проекту)
+Lecturer --> (Преподавать курс)
+Lecturer --> (Сформировать отчёт)
+Dean --> (Назначить преподавателя)
 
-(Assign Lecturer) ..> (Teach Course) : <<includes>>
+(Назначить преподавателя) ..> (Преподавать курс) : <<включает>>
 
 note left of UniversitySystem
-	Actors and use-cases correspond to implemented
-	classes: `ResearchStaff`, `Lecturer`, `HeadOfDepartment`, services.
+	Прецеденты соответствуют реализованным классам и сервисам
+	(ResearchStaff, Lecturer, HeadOfDepartment, ReportService и т.д.)
 end note
 
 @enduml

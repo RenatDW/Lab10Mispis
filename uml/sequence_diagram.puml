@@ -1,8 +1,9 @@
 
-@startuml
-title Lecturer: prepare materials, generate report, view schedule
 
-actor Lecturer
+@startuml
+title Последовательность: подготовка материалов, отчёт, расписание
+
+actor "Преподаватель" as Lecturer
 participant "Lecturer" as L
 participant "Course" as C
 participant "ReportService" as RS
@@ -10,21 +11,21 @@ participant "ScheduleService" as SS
 
 L -> C: addMaterial()
 activate C
-C --> L: materialAdded
+C --> L: материал_добавлен
 deactivate C
 
 L -> RS: createReport(course)
 activate RS
-RS --> L: reportCreated
+RS --> L: отчёт_сформирован
 deactivate RS
 
 L -> SS: loadSchedule(lecturer)
 activate SS
-SS --> L: scheduleLoaded
+SS --> L: расписание_загружено
 deactivate SS
 
 note right of L
-	Sequence reflects:
+	Последовательность соответствует методам:
 	- Lecturer.prepareTeachingMaterials()
 	- Lecturer.generateCourseReport()
 	- Lecturer.viewSchedule()

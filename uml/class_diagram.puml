@@ -15,6 +15,7 @@ class ResearchStaff {
   - researchArea: String
   - institutes: List<Institute>
   - projectHours: Map<Project,Integer>
+  + getResearchArea(): String
   + addInstitute(i: Institute): void
   + addProject(p: Project, hours: int): void
 }
@@ -28,6 +29,7 @@ class Lecturer {
   + getCourses(): List<Course>
   + viewSchedule(): void
   + prepareTeachingMaterials(c: Course): void
+  + generateCourseReport(c: Course): void
 }
 
 class Course {
@@ -38,6 +40,7 @@ class Course {
   + getName(): String
   + getWeeklyDuration(): int
   + addMaterial(): void
+  + toString(): String
 }
 
 class Project {
@@ -51,6 +54,7 @@ class Institute {
   - address: String
   - researchers: List<ResearchStaff>
   + addResearcher(r: ResearchStaff): void
+  + getResearchers(): List<ResearchStaff>
 }
 
 class Faculty {
@@ -70,11 +74,20 @@ Employee <|-- ResearchStaff
 Employee <|-- AdministrativeStaff
 ResearchStaff <|-- Lecturer
 
+
 University "1" *-- "*" Faculty : содержит
 Faculty "1" *-- "*" Institute : содержит
 Institute "1" o-- "*" ResearchStaff : имеет_сотрудников
 ResearchStaff "*" --> "*" Project : участвует_в (часы)
 Lecturer "*" --> "*" Course : преподаёт
+
+'Отношения и кардинальности
+note right
+  - Университет агрегирует факультеты (композиция).
+  - Факультет композитно содержит кафедры.
+  - Кафедра имеет множество научных сотрудников (агрегация).
+  - Преподаватель — частный случай научного сотрудника (наследование).
+end note
 
 note left
   Русские названия (соответствие):

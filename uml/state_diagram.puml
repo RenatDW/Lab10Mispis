@@ -1,17 +1,19 @@
+
 @startuml
-title Project State Machine
+title Жизненный цикл проекта
 
-[*] --> Planned
-Planned --> Active : startDate reached
-Active --> Completed : endDate reached
-Active --> Planned : paused
-Completed --> [*]
+[*] --> Запланирован
+Запланирован --> Активен : наступила_дата_начала
+Активен --> Завершён : наступила_дата_окончания
+Активен --> Запланирован : приостановлен
+Завершён --> [*]
 
-state Planned {
+state "Запланирован" as Запланирован {
 }
-state Active {
+state "Активен" as Активен {
 }
-state Completed {
+state "Завершён" as Завершён {
 }
 
 @enduml
+
